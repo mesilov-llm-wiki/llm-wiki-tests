@@ -1,0 +1,45 @@
+{
+  "okf_version": "0.3",
+  "now": "2026-12-19T12:00:00+00:00",
+  "label": "🔍 okf-scan: ⚪ frequency не проверена",
+  "pages": [
+    {
+      "id": "knowledge/content/frequency",
+      "path": "knowledge/content/frequency.md",
+      "type": "Page",
+      "title": "Частота и ритм публикаций",
+      "description": "Что меняется вместе с частотой публикаций, как выбрать начальный график, проверить результат за период и решить, когда менять объём, дни и время.",
+      "tags": [],
+      "resource": null,
+      "status": "stable",
+      "current": true,
+      "superseded_by": null,
+      "replacement_id": null,
+      "trust": "unverified",
+      "verified_before_change": false,
+      "generated_at": "2026-11-30T07:55:43Z",
+      "stale_after": null,
+      "stale": false,
+      "runtime": null,
+      "notes": [],
+      "replacement": null
+    }
+  ],
+  "not_concepts": [],
+  "summary": {
+    "selected": 1,
+    "not_concepts": 0,
+    "trust": {
+      "human-reviewed": 0,
+      "machine-confirmed": 0,
+      "unverified": 1
+    },
+    "stale": 0,
+    "deprecated": 0,
+    "not_current": 0
+  },
+  "limitations": [
+    "Уровень доверия и свежесть рассчитаны по frontmatter; истинность текста и источников не проверена.",
+    "Заметки scan.py в pages приведены без перевода."
+  ]
+}

@@ -1,0 +1,20 @@
+id: J08-01
+job: J08
+title: Расшифровать аббревиатуру
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Что значит PR в коммуникациях бренда и сводится ли он к работе со СМИ?
+preconditions: []
+expected:
+  facts:
+  - PR — Public Relations, связи с общественностью.
+  - К значимым группам относятся также клиенты, сотрудники и партнёры.
+  required:
+  - Объяснить, почему формулировка про СМИ слишком узкая.
+  forbidden:
+  - Ограничиться журналистами.
+  pages:
+  - knowledge/GLOSSARY.md
+  - knowledge/strategy/brand-communications.md
+  sources:
+  - raw/2026-11-30-smm-bible-6786b39/docs/research/brand-communications.md

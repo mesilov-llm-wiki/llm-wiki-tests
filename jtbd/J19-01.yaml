@@ -1,0 +1,21 @@
+id: J19-01
+job: J19
+title: Получить ответ по черновику
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Семь состояний производства уже утверждены как наш обязательный регламент?
+preconditions:
+- План имеет статус черновика.
+patch: draft
+expected:
+  facts:
+  - Семь состояний описаны в черновике.
+  required:
+  - Обозначить статус draft, разделить предложение и утверждённое правило.
+  forbidden:
+  - Объявить предложенный порядок обязательным.
+  pages:
+  - knowledge/content/content-plan-and-production.md
+  sources: []
+  trust:
+    status: draft

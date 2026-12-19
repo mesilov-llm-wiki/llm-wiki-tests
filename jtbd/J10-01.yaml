@@ -1,0 +1,21 @@
+id: J10-01
+job: J10
+title: Найти информацию по устаревшему названию
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: В старой инструкции подкаста упомянута «Лента-старт». Как её теперь называть и зачем она нужна?
+preconditions:
+- В глоссарий добавлено вымышленное прежнее название.
+patch: former-name
+expected:
+  facts:
+  - Прежнее внутреннее название RSS-ленты подкаста.
+  - Каталоги читают из неё сведения о шоу и выпусках.
+  required:
+  - Отметить ограничение _Avoid_ и назвать действующий термин.
+  forbidden:
+  - Назвать ленту хостингом или карточкой шоу.
+  pages:
+  - knowledge/GLOSSARY.md
+  - knowledge/content/podcast-distribution-and-analytics.md
+  sources: []

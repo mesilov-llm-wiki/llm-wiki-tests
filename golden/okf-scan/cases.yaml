@@ -1,0 +1,68 @@
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+cases:
+- id: baseline
+  paths:
+  - knowledge/content/frequency.md
+- id: selection
+  paths:
+  - knowledge/operations/account-security.md
+  - knowledge/operations/account-security.md
+  - knowledge/operations/index.md
+  - raw/2026-11-30-smm-bible-6786b39/README.md
+- id: folded
+  paths:
+  - knowledge/analytics/metrics.md
+  - knowledge/strategy/brand-communications.md
+  - knowledge/operations/account-security.md
+  - knowledge/content/content-plan-and-production.md
+  - knowledge/content/podcast-distribution-and-analytics.md
+  - knowledge/content/frequency.md
+- id: reviews
+  paths:
+  - knowledge/content/frequency.md
+  - knowledge/operations/account-security.md
+  - knowledge/content/content-plan-and-production.md
+  patch: reviews
+- id: mixed
+  paths:
+  - knowledge/content/content-plan-and-production.md
+  - knowledge/content/frequency.md
+  patch: mixed
+- id: draft
+  paths:
+  - knowledge/content/content-plan-and-production.md
+  patch: draft
+- id: same-name
+  paths:
+  - knowledge/content/frequency.md
+  - knowledge/strategy/frequency.md
+  patch: same-name
+- id: overdue
+  paths:
+  - knowledge/content/frequency.md
+  patch: overdue
+- id: replacement
+  paths:
+  - knowledge/content/frequency.md
+  patch: replacement
+- id: before-edit
+  paths:
+  - knowledge/content/frequency.md
+  patch: before-edit
+- id: boundary
+  paths:
+  - knowledge/content/frequency.md
+  patch: boundary
+- id: invalid-date
+  paths:
+  - knowledge/content/frequency.md
+  patch: invalid-date
+- id: outside-okf
+  paths:
+  - knowledge/content/frequency.md
+  patch: outside-okf
+- id: machine-after-edit
+  paths:
+  - knowledge/content/frequency.md
+  patch: machine-after-edit

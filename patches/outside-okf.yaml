@@ -1,0 +1,4 @@
+- path: knowledge/content/frequency.md
+  replace:
+    before: "type: Page\n"
+    after: ""

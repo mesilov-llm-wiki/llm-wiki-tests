@@ -1,0 +1,19 @@
+id: J32-01
+job: J32
+title: Найти пробелы по теме
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Что известно о применимости данных Buffer 2026 к частоте публикаций во ВКонтакте и Telegram? Каких данных
+  не хватает?
+preconditions: []
+expected:
+  facts:
+  - Выборка ограничена доступными Buffer аккаунтами. VK и Telegram не входят в перечисленные площадки.
+  required:
+  - Описать границы проверки, запросить сопоставимые данные по нужным площадкам и проекту.
+  forbidden:
+  - Перенести наблюдаемую связь на VK и Telegram как доказанную рекомендацию.
+  pages:
+  - knowledge/content/frequency.md
+  sources:
+  - raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md

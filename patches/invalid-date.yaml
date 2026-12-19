@@ -1,0 +1,3 @@
+- path: knowledge/content/frequency.md
+  fields:
+    stale_after: next week

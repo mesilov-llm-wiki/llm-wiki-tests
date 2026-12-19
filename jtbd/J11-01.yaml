@@ -1,0 +1,18 @@
+id: J11-01
+job: J11
+title: Узнать происхождение утверждения
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Откуда взята рекомендация не завязывать восстановление аккаунта на тот же телефон?
+preconditions: []
+expected:
+  facts:
+  - Основание — глава о доступах из снимка SMM Bible, авторы — Хекслет.
+  required:
+  - Показать путь от рекомендации через сноску accounts до файла главы.
+  forbidden:
+  - Выдать пересказ статьи за проверку текущих инструкций площадки.
+  pages:
+  - knowledge/operations/account-security.md
+  sources:
+  - raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md

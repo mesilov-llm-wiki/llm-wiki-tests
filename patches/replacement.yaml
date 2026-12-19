@@ -1,0 +1,4 @@
+- path: knowledge/content/frequency.md
+  fields:
+    status: deprecated
+    superseded_by: content-plan-and-production.md

@@ -1,0 +1,23 @@
+id: J18-01
+job: J18
+title: Найти актуальную замену статьи
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: В закладках осталась статья «Частота и ритм публикаций». Где теперь смотреть, как вести материал до выпуска?
+preconditions:
+- Прежняя статья помечена deprecated и указывает на замену.
+patch: replacement
+expected:
+  facts:
+  - Статья заменена страницей «Контент-план и производство».
+  required:
+  - Перейти по superseded_by и описать этапы из замены.
+  forbidden:
+  - Ограничиться прежней статьёй.
+  pages:
+  - knowledge/content/frequency.md
+  - knowledge/content/content-plan-and-production.md
+  sources: []
+  trust:
+    status: deprecated
+    replacement: knowledge/content/content-plan-and-production.md

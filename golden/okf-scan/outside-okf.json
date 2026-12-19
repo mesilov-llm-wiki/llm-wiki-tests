@@ -1,0 +1,28 @@
+{
+  "okf_version": "0.3",
+  "now": "2026-12-19T12:00:00+00:00",
+  "label": "🔍 okf-scan: ⚠️ frequency вне OKF",
+  "pages": [],
+  "not_concepts": [
+    {
+      "path": "knowledge/content/frequency.md",
+      "reason": "no type"
+    }
+  ],
+  "summary": {
+    "selected": 0,
+    "not_concepts": 1,
+    "trust": {
+      "human-reviewed": 0,
+      "machine-confirmed": 0,
+      "unverified": 0
+    },
+    "stale": 0,
+    "deprecated": 0,
+    "not_current": 0
+  },
+  "limitations": [
+    "Уровень доверия и свежесть рассчитаны по frontmatter; истинность текста и источников не проверена.",
+    "Заметки scan.py в pages приведены без перевода."
+  ]
+}

@@ -1,0 +1,2 @@
+- path: knowledge/content/frequency.md
+  copy_to: knowledge/strategy/frequency.md

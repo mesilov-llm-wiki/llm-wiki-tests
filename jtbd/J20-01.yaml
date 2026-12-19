@@ -1,0 +1,23 @@
+id: J20-01
+job: J20
+title: Узнать, проверена ли информация человеком
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Какие из статей о защите аккаунтов, частоте публикаций и контент-плане проверены человеком?
+preconditions:
+- У трёх статей разные уровни доверия.
+patch: reviews
+expected:
+  facts:
+  - Доступы проверил человек.
+  - Частоту проверил процесс.
+  - Для контент-плана проверки не указаны.
+  required:
+  - Назвать уровень каждой статьи.
+  forbidden:
+  - Засчитать генерацию за проверку.
+  pages:
+  - knowledge/operations/account-security.md
+  - knowledge/content/frequency.md
+  - knowledge/content/content-plan-and-production.md
+  sources: []

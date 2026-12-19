@@ -1,0 +1,66 @@
+{
+  "okf_version": "0.3",
+  "now": "2026-12-19T12:00:00+00:00",
+  "label": "🔍 okf-scan: 2 статьи · 🛑 1 · ⚠️ 1\n\n- 🛑 frequency — устарела с 2026-12-10T00:00:00Z\n- ⚠️ content-plan-and-production — draft",
+  "pages": [
+    {
+      "id": "knowledge/content/content-plan-and-production",
+      "path": "knowledge/content/content-plan-and-production.md",
+      "type": "Page",
+      "title": "Контент-план и производство",
+      "description": "Как составить контент-план, описать карточку материала, провести его через состояния производства и согласование и улучшать план по итогам периода.",
+      "tags": [],
+      "resource": null,
+      "status": "draft",
+      "current": true,
+      "superseded_by": null,
+      "replacement_id": null,
+      "trust": "unverified",
+      "verified_before_change": false,
+      "generated_at": "2026-11-30T07:55:43Z",
+      "stale_after": null,
+      "stale": false,
+      "runtime": null,
+      "notes": [],
+      "replacement": null
+    },
+    {
+      "id": "knowledge/content/frequency",
+      "path": "knowledge/content/frequency.md",
+      "type": "Page",
+      "title": "Частота и ритм публикаций",
+      "description": "Что меняется вместе с частотой публикаций, как выбрать начальный график, проверить результат за период и решить, когда менять объём, дни и время.",
+      "tags": [],
+      "resource": null,
+      "status": "stable",
+      "current": true,
+      "superseded_by": null,
+      "replacement_id": null,
+      "trust": "human-reviewed",
+      "verified_before_change": false,
+      "generated_at": "2026-11-30T07:55:43Z",
+      "stale_after": "2026-12-10T00:00:00Z",
+      "stale": true,
+      "runtime": null,
+      "notes": [],
+      "replacement": null
+    }
+  ],
+  "not_concepts": [],
+  "summary": {
+    "selected": 2,
+    "not_concepts": 0,
+    "trust": {
+      "human-reviewed": 1,
+      "machine-confirmed": 0,
+      "unverified": 1
+    },
+    "stale": 1,
+    "deprecated": 0,
+    "not_current": 0
+  },
+  "limitations": [
+    "Уровень доверия и свежесть рассчитаны по frontmatter; истинность текста и источников не проверена.",
+    "Заметки scan.py в pages приведены без перевода."
+  ]
+}

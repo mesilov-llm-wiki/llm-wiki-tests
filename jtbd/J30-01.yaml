@@ -1,0 +1,20 @@
+id: J30-01
+job: J30
+title: Найти связанные статьи
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Какие три страницы других разделов прямо связаны со статьёй о частоте публикаций? Зачем их читать?
+preconditions: []
+expected:
+  facts:
+  - Это эксперименты, определения показателей и рекомендательные алгоритмы.
+  required:
+  - Показать три ссылки из раздела связанных страниц и роль каждой для анализа частоты.
+  forbidden:
+  - Подменить прямые связи тематической похожестью.
+  pages:
+  - knowledge/content/frequency.md
+  - knowledge/analytics/experiments.md
+  - knowledge/analytics/metrics.md
+  - knowledge/platforms/recommendation-algorithms.md
+  sources: []

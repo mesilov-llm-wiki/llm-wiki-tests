@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "uniqueItems": true,
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "fields"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          },
+          "fields": {
+            "type": "object",
+            "minProperties": 1
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "replace"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          },
+          "replace": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "before",
+              "after"
+            ],
+            "properties": {
+              "before": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "after": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "append"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          },
+          "append": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "omit"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          },
+          "omit": {
+            "const": true
+          }
+        }
+      },
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "copy_to"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          },
+          "copy_to": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          }
+        }
+      }
+    ]
+  }
+}

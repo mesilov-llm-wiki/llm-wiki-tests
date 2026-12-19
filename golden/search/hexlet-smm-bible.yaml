@@ -1,0 +1,221 @@
+# Золотой набор вопросов для проверки качества поиска.
+#
+# Запросом служит сам вопрос, как его написал бы человек. Вопрос засчитан,
+# если хотя бы одна страница из `expect` попала в первые `top` результатов
+# поиска по области `knowledge`. Набор проходит, если доля засчитанных
+# вопросов не ниже `threshold`.
+#
+# Черновик составил автор дизайна по содержимому вики, а не по настоящим
+# вопросам сотрудников. Вопросы вида `synonym` намеренно используют слова,
+# которых на страницах нет или почти нет: они показывают предел поиска
+# по основам слов, а не подогнаны под него.
+
+wiki:
+  repository: https://github.com/mesilov-llm-wiki/hexlet-smm-bible-llm-wiki-example
+  commit: c33a058bb084f3839fe71a820b5d27da046cc95e
+
+metric:
+  scope: knowledge
+  top: 5
+  threshold: 0.8
+
+# Виды вопросов:
+#   direct     — слова вопроса близки к заголовку страницы
+#   paraphrase — тот же смысл бытовыми словами и в других словоформах
+#   synonym    — жаргон или синоним, которого на странице нет или почти нет
+#   term       — короткий запрос с английским термином или названием
+questions:
+  - id: q01
+    kind: direct
+    query: "Как выбрать площадки для SMM?"
+    expect:
+      - knowledge/strategy/channel-selection.md
+
+  - id: q02
+    kind: direct
+    query: "Как составить контент-план?"
+    expect:
+      - knowledge/content/content-plan-and-production.md
+
+  - id: q03
+    kind: direct
+    query: "Как часто нужно публиковать посты?"
+    expect:
+      - knowledge/content/frequency.md
+
+  - id: q04
+    kind: direct
+    query: "Что такое позиционирование и зачем оно каналу?"
+    expect:
+      - knowledge/strategy/positioning.md
+
+  - id: q05
+    kind: direct
+    query: "Нужно ли маркировать рекламу в соцсетях?"
+    expect:
+      - knowledge/operations/advertising-requirements.md
+
+  - id: q06
+    kind: direct
+    query: "Какие показатели считать в отчёте и по каким формулам?"
+    expect:
+      - knowledge/analytics/metrics.md
+      - knowledge/analytics/goals-and-measurement-plan.md
+      - knowledge/analytics/results-review.md
+
+  - id: q07
+    kind: direct
+    query: "Как устроены рекомендательные алгоритмы площадок?"
+    expect:
+      - knowledge/platforms/recommendation-algorithms.md
+      - knowledge/platforms/content-discovery.md
+
+  - id: q08
+    kind: direct
+    query: "Как записать подкаст и что нужно для монтажа?"
+    expect:
+      - knowledge/content/podcast-production.md
+
+  - id: q09
+    kind: direct
+    query: "Что публиковать в Дзене?"
+    expect:
+      - knowledge/platforms/dzen.md
+
+  - id: q10
+    kind: direct
+    query: "Чем VK Клипы отличаются от VK Видео?"
+    expect:
+      - knowledge/platforms/vk-clips.md
+      - knowledge/platforms/vk-video.md
+
+  - id: q11
+    kind: paraphrase
+    query: "С чего начать ведение соцсетей компании с нуля?"
+    expect:
+      - knowledge/strategy/reading-routes.md
+      - knowledge/strategy/smm-role.md
+
+  - id: q12
+    kind: paraphrase
+    query: "Сколько денег закладывать на соцсети?"
+    expect:
+      - knowledge/strategy/smm-economics.md
+      - knowledge/operations/resources-and-budget.md
+
+  - id: q13
+    kind: paraphrase
+    query: "Как понять, окупается ли реклама в чужих каналах?"
+    expect:
+      - knowledge/analytics/roi.md
+      - knowledge/growth/placement-evaluation.md
+
+  - id: q14
+    kind: paraphrase
+    query: "Что делать, если в комментариях пишут гадости про компанию?"
+    expect:
+      - knowledge/operations/reputation-and-crises.md
+      - knowledge/operations/moderation.md
+
+  - id: q15
+    kind: paraphrase
+    query: "Как не потерять подписчиков при переезде на другую соцсеть?"
+    expect:
+      - knowledge/growth/platform-migration.md
+      - knowledge/growth/audience-transfer.md
+
+  - id: q16
+    kind: paraphrase
+    query: "Что отправить человеку сразу после подписки?"
+    expect:
+      - knowledge/growth/onboarding.md
+
+  - id: q17
+    kind: paraphrase
+    query: "Как уговорить эксперта дать интервью для канала?"
+    expect:
+      - knowledge/content/experts-and-interviews.md
+
+  - id: q18
+    kind: paraphrase
+    query: "Можно ли брать чужие картинки для постов?"
+    expect:
+      - knowledge/operations/content-rights.md
+
+  - id: q19
+    kind: paraphrase
+    query: "Где лучше ставить ссылку — в посте или в комментарии?"
+    expect:
+      - knowledge/mechanics/link-placement.md
+
+  - id: q20
+    kind: paraphrase
+    query: "Можно ли собирать телефоны и почты подписчиков?"
+    expect:
+      - knowledge/operations/personal-data.md
+
+  - id: q21
+    kind: synonym
+    query: "Как сделать лид-магнит?"
+    expect:
+      - knowledge/mechanics/lead-magnets.md
+
+  - id: q22
+    kind: synonym
+    query: "Что такое теневой бан?"
+    expect:
+      - knowledge/platforms/recommendation-algorithms.md
+      - knowledge/GLOSSARY.md
+
+  - id: q23
+    kind: synonym
+    query: "Как настроить двухфакторку для аккаунтов?"
+    expect:
+      - knowledge/operations/account-security.md
+
+  - id: q24
+    kind: synonym
+    query: "Как отвечать хейтерам?"
+    expect:
+      - knowledge/operations/reputation-and-crises.md
+      - knowledge/operations/moderation.md
+
+  - id: q25
+    kind: synonym
+    query: "Чем розыгрыш отличается от конкурса?"
+    expect:
+      - knowledge/mechanics/challenges-and-contests.md
+      - knowledge/GLOSSARY.md
+
+  - id: q26
+    kind: synonym
+    query: "Какие KPI ставить SMM-специалисту?"
+    expect:
+      - knowledge/analytics/goals-and-measurement-plan.md
+      - knowledge/analytics/metrics.md
+
+  - id: q27
+    kind: synonym
+    query: "Как работать с инфлюенсерами?"
+    expect:
+      - knowledge/growth/ambassadors.md
+      - knowledge/growth/placement-selection.md
+
+  - id: q28
+    kind: term
+    query: "UTM метки"
+    expect:
+      - knowledge/analytics/tracking.md
+
+  - id: q29
+    kind: term
+    query: "CTR"
+    expect:
+      - knowledge/analytics/metrics.md
+      - knowledge/GLOSSARY.md
+
+  - id: q30
+    kind: term
+    query: "tone of voice бренда"
+    expect:
+      - knowledge/strategy/brand-communications.md

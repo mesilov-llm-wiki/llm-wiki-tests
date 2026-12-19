@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "job",
+    "title",
+    "wiki",
+    "now",
+    "question",
+    "preconditions",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^J[0-9]{2}-[0-9]{2}$"
+    },
+    "job": {
+      "type": "string",
+      "pattern": "^J[0-9]{2}$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "wiki": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "now": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "question": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "patch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "facts",
+        "required",
+        "forbidden",
+        "pages",
+        "sources"
+      ],
+      "properties": {
+        "facts": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "forbidden": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+          }
+        },
+        "trust": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "trust": {
+              "enum": [
+                "human-reviewed",
+                "machine-confirmed",
+                "unverified"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "verified_before_change": {
+              "type": "boolean"
+            },
+            "replacement": {
+              "type": "string",
+              "pattern": "^(knowledge|raw)/(?!.*(?:/\\.|//))[^./][^\\\\]*\\.md$"
+            }
+          },
+          "minProperties": 1
+        }
+      }
+    }
+  }
+}

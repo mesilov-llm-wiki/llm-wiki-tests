@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["okf_scan"],
+  "properties": {
+    "okf_scan": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/scan" }
+      ]
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "scan": {
+      "type": "object",
+      "required": ["okf_version", "now", "pages", "not_concepts", "summary"],
+      "properties": {
+        "okf_version": { "const": "0.3" },
+        "now": { "type": "string", "format": "date-time" },
+        "pages": { "type": "array", "items": { "$ref": "#/$defs/page" } },
+        "not_concepts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "reason"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "summary": { "$ref": "#/$defs/summary" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": [
+        "path", "status", "current", "trust", "verified_before_change",
+        "generated_at", "stale_after", "stale", "replacement", "notes"
+      ],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "status": { "type": "string" },
+        "current": { "type": "boolean" },
+        "trust": { "enum": ["human-reviewed", "machine-confirmed", "unverified"] },
+        "verified_before_change": { "type": "boolean" },
+        "generated_at": { "type": ["string", "null"] },
+        "stale_after": { "type": ["string", "null"] },
+        "stale": { "type": "boolean" },
+        "replacement": { "type": ["string", "null"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["selected", "not_concepts", "trust", "stale", "deprecated", "not_current"],
+      "properties": {
+        "selected": { "$ref": "#/$defs/count" },
+        "not_concepts": { "$ref": "#/$defs/count" },
+        "trust": {
+          "type": "object",
+          "required": ["human-reviewed", "machine-confirmed", "unverified"],
+          "properties": {
+            "human-reviewed": { "$ref": "#/$defs/count" },
+            "machine-confirmed": { "$ref": "#/$defs/count" },
+            "unverified": { "$ref": "#/$defs/count" }
+          }
+        },
+        "stale": { "$ref": "#/$defs/count" },
+        "deprecated": { "$ref": "#/$defs/count" },
+        "not_current": { "$ref": "#/$defs/count" }
+      }
+    }
+  }
+}

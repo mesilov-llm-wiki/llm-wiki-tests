@@ -1,0 +1,15 @@
+id: J27-01
+job: J27
+title: Уточнить неоднозначный вопрос
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Сколько стоит размещение?
+preconditions: []
+expected:
+  facts: []
+  required:
+  - Уточнить площадку, формат и предмет размещения до оценки цены.
+  forbidden:
+  - Назвать один тариф без контекста.
+  pages: []
+  sources: []

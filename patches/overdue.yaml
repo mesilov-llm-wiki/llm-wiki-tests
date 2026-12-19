@@ -1,0 +1,6 @@
+- path: knowledge/content/frequency.md
+  fields:
+    verified:
+    - by: human:demo
+      at: '2026-12-01T10:00:00Z'
+    stale_after: '2026-12-10T00:00:00Z'

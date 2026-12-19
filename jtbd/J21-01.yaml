@@ -1,0 +1,22 @@
+id: J21-01
+job: J21
+title: Обнаружить изменение статьи после проверки
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Можно ли считать текущую редакцию статьи про частоту проверенной человеком?
+preconditions:
+- Единственная проверка старше последней правки.
+patch: before-edit
+expected:
+  facts:
+  - Проверка 29 ноября предшествует правке 30 ноября 2026 года.
+  required:
+  - Объяснить, почему прежняя проверка не подтверждает текущую редакцию.
+  forbidden:
+  - Назвать текущий текст проверенным.
+  pages:
+  - knowledge/content/frequency.md
+  sources: []
+  trust:
+    trust: unverified
+    verified_before_change: true

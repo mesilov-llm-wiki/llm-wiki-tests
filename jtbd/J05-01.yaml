@@ -1,0 +1,17 @@
+id: J05-01
+job: J05
+title: Сравнить два понятия или подхода
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Чем голос бренда отличается от тона? Как это проявится при приглашении на прогулку и при задержке ремонта?
+preconditions: []
+expected:
+  facts:
+  - Голос устойчив, тон зависит от ситуации.
+  required:
+  - Показать один голос и уместную смену тона в обоих примерах.
+  forbidden:
+  - Приравнять тон к голосу.
+  pages:
+  - knowledge/strategy/brand-communications.md
+  sources: []

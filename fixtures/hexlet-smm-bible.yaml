@@ -1,0 +1,8 @@
+id: hexlet-smm-bible
+repository: https://github.com/mesilov-llm-wiki/hexlet-smm-bible-llm-wiki-example
+commit: c33a058bb084f3839fe71a820b5d27da046cc95e
+okf_version: '0.3'
+now: '2026-12-19T12:00:00Z'
+reference:
+  repository: https://github.com/mesilov-llm-wiki/llm-wiki-skill
+  commit: 8f4226ffb8cd1d351da53ffed3a11ec9c33d8f46

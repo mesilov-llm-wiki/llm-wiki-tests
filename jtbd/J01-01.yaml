@@ -1,0 +1,17 @@
+id: J01-01
+job: J01
+title: Получить ответ на фактический вопрос
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Какой CTR по ссылке получился в учебном примере с 12 000 показов?
+preconditions: []
+expected:
+  facts:
+  - 240 кликов по ссылке, 12 000 показов, CTR 2%.
+  required:
+  - Указать тип клика и знаменатель.
+  forbidden:
+  - Подменить показы уникальным охватом.
+  pages:
+  - knowledge/analytics/metrics.md
+  sources: []

@@ -1,0 +1,18 @@
+id: J16-01
+job: J16
+title: Получить информацию на сегодня
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: На сегодня подтверждены все способы защиты входа из статьи о доступах?
+preconditions: []
+expected:
+  facts:
+  - Ссылки на инструкции площадок проверяли 20 ноября 2026 года.
+  required:
+  - Ограничить вывод датой снимка и обозначить необходимость новой проверки.
+  forbidden:
+  - Назвать дату генерации датой проверки площадок.
+  pages:
+  - knowledge/operations/account-security.md
+  sources:
+  - raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md

@@ -1,0 +1,18 @@
+id: J06-01
+job: J06
+title: Получить определение термина
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Что в этой вики называют CRM при продаже в переписке?
+preconditions: []
+expected:
+  facts:
+  - Система учитывает обращения, контекст, статус и следующее действие.
+  required:
+  - Объяснить, как сохраняют контекст при передаче между сотрудниками.
+  forbidden:
+  - Назвать конкретный сервис обязательным.
+  pages:
+  - knowledge/GLOSSARY.md
+  - knowledge/growth/sales-in-messages.md
+  sources: []

@@ -1,0 +1,10 @@
+- path: knowledge/operations/account-security.md
+  fields:
+    verified:
+    - by: human:demo
+      at: '2026-12-01T10:00:00Z'
+- path: knowledge/content/frequency.md
+  fields:
+    verified:
+    - by: agent:review
+      at: '2026-12-01T10:00:00Z'
