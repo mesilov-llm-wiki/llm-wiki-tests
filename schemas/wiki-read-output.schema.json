@@ -8,6 +8,11 @@
         { "type": "null" },
         { "$ref": "#/$defs/scan" }
       ]
+    },
+    "content": {
+      "description": "Text of every content block in the same order, for clients that pass only structuredContent to the model.",
+      "type": "array",
+      "items": { "type": "string" }
     }
   },
   "$defs": {

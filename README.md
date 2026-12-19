@@ -154,7 +154,9 @@ python scripts/suite.py prepare scan/boundary --wiki "$wiki" --out runs/boundary
 [контракта wiki_read](schemas/wiki-read-output.schema.json) внутри
 `structuredContent.okf_scan`. В `.md` записан полный вывод сканера для
 сравнения с `content[0].text`. Одного поля `label` недостаточно, в выводе
-могут быть подробности и оговорка.
+могут быть подробности и оговорка. Необязательное поле `structuredContent.content`
+повторяет текст всех блоков `content` для клиентов, которые передают модели
+только структурированный результат, например Claude Code.
 
 При намеренном обновлении версий согласуйте SHA в описании снимка и
 наборе поиска. Проверьте критерии JTBD и изменения метаданных. Пересоберите
