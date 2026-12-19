@@ -1,14 +1,13 @@
 # Золотой набор вопросов для проверки качества поиска.
 #
-# Запросом служит сам вопрос, как его написал бы человек. Вопрос засчитан,
-# если хотя бы одна страница из `expect` попала в первые `top` результатов
-# поиска по области `knowledge`. Набор проходит, если доля засчитанных
-# вопросов не ниже `threshold`.
+# В первых top файлах основной выдачи по knowledge должны встретиться
+# хотя бы одна страница из expect.any_of или все страницы из expect.all_of.
+# У каждого вопроса ровно одно условие и один балл за его выполнение.
+# Набор проходит при доле выполненных условий не ниже threshold.
 #
-# Черновик составил автор дизайна по содержимому вики, а не по настоящим
-# вопросам сотрудников. Вопросы вида `synonym` намеренно используют слова,
-# которых на страницах нет или почти нет: они показывают предел поиска
-# по основам слов, а не подогнаны под него.
+# В наборе 60 тестовых вопросов, по 15 каждого вида. Первые 30 ID сохранены.
+# Разговорные формулировки в synonym проверяют, находит ли поиск нужные
+# статьи, когда читатель и автор используют разные слова.
 
 wiki:
   repository: https://github.com/mesilov-llm-wiki/hexlet-smm-bible-llm-wiki-example
@@ -29,193 +28,447 @@ questions:
     kind: direct
     query: "Как выбрать площадки для SMM?"
     expect:
-      - knowledge/strategy/channel-selection.md
+      any_of:
+        - knowledge/strategy/channel-selection.md
 
   - id: q02
     kind: direct
     query: "Как составить контент-план?"
     expect:
-      - knowledge/content/content-plan-and-production.md
+      any_of:
+        - knowledge/content/content-plan-and-production.md
 
   - id: q03
     kind: direct
     query: "Как часто нужно публиковать посты?"
     expect:
-      - knowledge/content/frequency.md
+      any_of:
+        - knowledge/content/frequency.md
 
   - id: q04
     kind: direct
     query: "Что такое позиционирование и зачем оно каналу?"
     expect:
-      - knowledge/strategy/positioning.md
+      any_of:
+        - knowledge/strategy/positioning.md
 
   - id: q05
     kind: direct
     query: "Нужно ли маркировать рекламу в соцсетях?"
     expect:
-      - knowledge/operations/advertising-requirements.md
+      any_of:
+        - knowledge/operations/advertising-requirements.md
 
   - id: q06
     kind: direct
     query: "Какие показатели считать в отчёте и по каким формулам?"
     expect:
-      - knowledge/analytics/metrics.md
-      - knowledge/analytics/goals-and-measurement-plan.md
-      - knowledge/analytics/results-review.md
+      all_of:
+        - knowledge/analytics/metrics.md
+        - knowledge/analytics/goals-and-measurement-plan.md
+        - knowledge/analytics/results-review.md
 
   - id: q07
     kind: direct
     query: "Как устроены рекомендательные алгоритмы площадок?"
     expect:
-      - knowledge/platforms/recommendation-algorithms.md
-      - knowledge/platforms/content-discovery.md
+      any_of:
+        - knowledge/platforms/recommendation-algorithms.md
+        - knowledge/platforms/content-discovery.md
 
   - id: q08
     kind: direct
     query: "Как записать подкаст и что нужно для монтажа?"
     expect:
-      - knowledge/content/podcast-production.md
+      any_of:
+        - knowledge/content/podcast-production.md
 
   - id: q09
     kind: direct
     query: "Что публиковать в Дзене?"
     expect:
-      - knowledge/platforms/dzen.md
+      any_of:
+        - knowledge/platforms/dzen.md
 
   - id: q10
     kind: direct
     query: "Чем VK Клипы отличаются от VK Видео?"
     expect:
-      - knowledge/platforms/vk-clips.md
-      - knowledge/platforms/vk-video.md
+      all_of:
+        - knowledge/platforms/vk-clips.md
+        - knowledge/platforms/vk-video.md
 
   - id: q11
     kind: paraphrase
     query: "С чего начать ведение соцсетей компании с нуля?"
     expect:
-      - knowledge/strategy/reading-routes.md
-      - knowledge/strategy/smm-role.md
+      any_of:
+        - knowledge/strategy/reading-routes.md
+        - knowledge/strategy/smm-role.md
 
   - id: q12
     kind: paraphrase
     query: "Сколько денег закладывать на соцсети?"
     expect:
-      - knowledge/strategy/smm-economics.md
-      - knowledge/operations/resources-and-budget.md
+      any_of:
+        - knowledge/strategy/smm-economics.md
+        - knowledge/operations/resources-and-budget.md
 
   - id: q13
     kind: paraphrase
     query: "Как понять, окупается ли реклама в чужих каналах?"
     expect:
-      - knowledge/analytics/roi.md
-      - knowledge/growth/placement-evaluation.md
+      any_of:
+        - knowledge/analytics/roi.md
+        - knowledge/growth/placement-evaluation.md
 
   - id: q14
     kind: paraphrase
     query: "Что делать, если в комментариях пишут гадости про компанию?"
     expect:
-      - knowledge/operations/reputation-and-crises.md
-      - knowledge/operations/moderation.md
+      any_of:
+        - knowledge/operations/reputation-and-crises.md
+        - knowledge/operations/moderation.md
 
   - id: q15
     kind: paraphrase
     query: "Как не потерять подписчиков при переезде на другую соцсеть?"
     expect:
-      - knowledge/growth/platform-migration.md
-      - knowledge/growth/audience-transfer.md
+      any_of:
+        - knowledge/growth/platform-migration.md
+        - knowledge/growth/audience-transfer.md
 
   - id: q16
     kind: paraphrase
     query: "Что отправить человеку сразу после подписки?"
     expect:
-      - knowledge/growth/onboarding.md
+      any_of:
+        - knowledge/growth/onboarding.md
 
   - id: q17
     kind: paraphrase
     query: "Как уговорить эксперта дать интервью для канала?"
     expect:
-      - knowledge/content/experts-and-interviews.md
+      any_of:
+        - knowledge/content/experts-and-interviews.md
 
   - id: q18
     kind: paraphrase
     query: "Можно ли брать чужие картинки для постов?"
     expect:
-      - knowledge/operations/content-rights.md
+      any_of:
+        - knowledge/operations/content-rights.md
 
   - id: q19
     kind: paraphrase
     query: "Где лучше ставить ссылку — в посте или в комментарии?"
     expect:
-      - knowledge/mechanics/link-placement.md
+      any_of:
+        - knowledge/mechanics/link-placement.md
 
   - id: q20
     kind: paraphrase
     query: "Можно ли собирать телефоны и почты подписчиков?"
     expect:
-      - knowledge/operations/personal-data.md
+      any_of:
+        - knowledge/operations/personal-data.md
 
   - id: q21
     kind: synonym
     query: "Как сделать лид-магнит?"
     expect:
-      - knowledge/mechanics/lead-magnets.md
+      any_of:
+        - knowledge/mechanics/lead-magnets.md
 
   - id: q22
     kind: synonym
     query: "Что такое теневой бан?"
     expect:
-      - knowledge/platforms/recommendation-algorithms.md
-      - knowledge/GLOSSARY.md
+      any_of:
+        - knowledge/platforms/recommendation-algorithms.md
+        - knowledge/GLOSSARY.md
 
   - id: q23
     kind: synonym
     query: "Как настроить двухфакторку для аккаунтов?"
     expect:
-      - knowledge/operations/account-security.md
+      any_of:
+        - knowledge/operations/account-security.md
 
   - id: q24
     kind: synonym
     query: "Как отвечать хейтерам?"
     expect:
-      - knowledge/operations/reputation-and-crises.md
-      - knowledge/operations/moderation.md
+      any_of:
+        - knowledge/operations/reputation-and-crises.md
+        - knowledge/operations/moderation.md
 
   - id: q25
     kind: synonym
     query: "Чем розыгрыш отличается от конкурса?"
     expect:
-      - knowledge/mechanics/challenges-and-contests.md
-      - knowledge/GLOSSARY.md
+      any_of:
+        - knowledge/mechanics/challenges-and-contests.md
+        - knowledge/GLOSSARY.md
 
   - id: q26
     kind: synonym
     query: "Какие KPI ставить SMM-специалисту?"
     expect:
-      - knowledge/analytics/goals-and-measurement-plan.md
-      - knowledge/analytics/metrics.md
+      any_of:
+        - knowledge/analytics/goals-and-measurement-plan.md
+        - knowledge/analytics/metrics.md
 
   - id: q27
     kind: synonym
     query: "Как работать с инфлюенсерами?"
     expect:
-      - knowledge/growth/ambassadors.md
-      - knowledge/growth/placement-selection.md
+      any_of:
+        - knowledge/growth/ambassadors.md
+        - knowledge/growth/placement-selection.md
 
   - id: q28
     kind: term
     query: "UTM метки"
     expect:
-      - knowledge/analytics/tracking.md
+      any_of:
+        - knowledge/analytics/tracking.md
 
   - id: q29
     kind: term
     query: "CTR"
     expect:
-      - knowledge/analytics/metrics.md
-      - knowledge/GLOSSARY.md
+      any_of:
+        - knowledge/analytics/metrics.md
+        - knowledge/GLOSSARY.md
 
   - id: q30
     kind: term
     query: "tone of voice бренда"
     expect:
-      - knowledge/strategy/brand-communications.md
+      any_of:
+        - knowledge/strategy/brand-communications.md
+
+  - id: q31
+    kind: direct
+    query: "Как провести интервью с представителем целевой аудитории?"
+    expect:
+      any_of:
+        - knowledge/strategy/audience-research.md
+
+  - id: q32
+    kind: direct
+    query: "Как сравнить конкурентов в социальных сетях?"
+    expect:
+      any_of:
+        - knowledge/strategy/competitors.md
+
+  - id: q33
+    kind: direct
+    query: "Что проверить перед публикацией текста с цифрами и цитатами?"
+    expect:
+      any_of:
+        - knowledge/content/editing-and-fact-checking.md
+
+  - id: q34
+    kind: direct
+    query: "Как выбрать формат подкаста и ведущего?"
+    expect:
+      any_of:
+        - knowledge/content/podcast-concept-and-hosts.md
+
+  - id: q35
+    kind: direct
+    query: "Как проверить гипотезу с помощью эксперимента в SMM?"
+    expect:
+      any_of:
+        - knowledge/analytics/experiments.md
+
+  - id: q36
+    kind: paraphrase
+    query: "У нас два продукта для разных людей. Заводить каждому свой канал?"
+    expect:
+      any_of:
+        - knowledge/strategy/company-channels.md
+
+  - id: q37
+    kind: paraphrase
+    query: "Сотрудник уходит. Что забрать у него, чтобы компания не потеряла аккаунты?"
+    expect:
+      any_of:
+        - knowledge/operations/period-review-and-handover.md
+        - knowledge/operations/account-security.md
+
+  - id: q38
+    kind: paraphrase
+    query: "Есть длинное видео с лекцией. Как сделать из него несколько разных публикаций?"
+    expect:
+      any_of:
+        - knowledge/content/repurposing-and-crossposting.md
+
+  - id: q39
+    kind: paraphrase
+    query: "Клиент написал нам в выходные. Как сделать, чтобы в понедельник о нём не забыли?"
+    expect:
+      any_of:
+        - knowledge/operations/moderation.md
+        - knowledge/operations/feedback-and-leads.md
+
+  - id: q40
+    kind: paraphrase
+    query: "Как понять, сколько из тех, кто пришёл месяц назад, всё ещё с нами?"
+    expect:
+      any_of:
+        - knowledge/growth/retention.md
+        - knowledge/analytics/metrics.md
+
+  - id: q41
+    kind: synonym
+    query: "Как расшевелить тех, кто давно ничего не делал?"
+    expect:
+      any_of:
+        - knowledge/growth/retention.md
+
+  - id: q42
+    kind: synonym
+    query: "Стоит ли брать посев у небольшого блогера?"
+    expect:
+      any_of:
+        - knowledge/growth/placement-selection.md
+
+  - id: q43
+    kind: synonym
+    query: "Как не сливать лиды в личке?"
+    expect:
+      any_of:
+        - knowledge/growth/sales-in-messages.md
+        - knowledge/operations/feedback-and-leads.md
+
+  - id: q44
+    kind: synonym
+    query: "Как понять, потянет ли блогер роль лица бренда надолго?"
+    expect:
+      any_of:
+        - knowledge/growth/ambassadors.md
+
+  - id: q45
+    kind: synonym
+    query: "Что делать, если в комментах перешли на личности?"
+    expect:
+      any_of:
+        - knowledge/operations/moderation.md
+
+  - id: q46
+    kind: synonym
+    query: "Как отличить накрутку от настоящей активности?"
+    expect:
+      any_of:
+        - knowledge/analytics/audience-quality.md
+        - knowledge/growth/placement-selection.md
+
+  - id: q47
+    kind: synonym
+    query: "Можно ли обещать скидку за репост?"
+    expect:
+      any_of:
+        - knowledge/mechanics/engagement-mechanics.md
+
+  - id: q48
+    kind: synonym
+    query: "Что за механика «напиши слово в комменты — пришлём в личку»?"
+    expect:
+      any_of:
+        - knowledge/mechanics/engagement-mechanics.md
+        - knowledge/GLOSSARY.md
+
+  - id: q49
+    kind: term
+    query: "CRM в продажах"
+    expect:
+      any_of:
+        - knowledge/growth/sales-in-messages.md
+        - knowledge/GLOSSARY.md
+
+  - id: q50
+    kind: term
+    query: "PR"
+    expect:
+      any_of:
+        - knowledge/strategy/brand-communications.md
+        - knowledge/GLOSSARY.md
+
+  - id: q51
+    kind: term
+    query: "ROI в SMM"
+    expect:
+      any_of:
+        - knowledge/analytics/roi.md
+        - knowledge/GLOSSARY.md
+
+  - id: q52
+    kind: term
+    query: "ROAS"
+    expect:
+      any_of:
+        - knowledge/analytics/roi.md
+        - knowledge/GLOSSARY.md
+
+  - id: q53
+    kind: term
+    query: "RSS подкаста"
+    expect:
+      any_of:
+        - knowledge/content/podcast-distribution-and-analytics.md
+        - knowledge/GLOSSARY.md
+
+  - id: q54
+    kind: term
+    query: "A/B-тест обложек на YouTube"
+    expect:
+      any_of:
+        - knowledge/platforms/youtube.md
+
+  - id: q55
+    kind: term
+    query: "UGC"
+    expect:
+      any_of:
+        - knowledge/operations/user-content.md
+        - knowledge/GLOSSARY.md
+
+  - id: q56
+    kind: term
+    query: "ER по охвату"
+    expect:
+      any_of:
+        - knowledge/analytics/metrics.md
+        - knowledge/GLOSSARY.md
+
+  - id: q57
+    kind: term
+    query: "CPM в Telegram Ads"
+    expect:
+      any_of:
+        - knowledge/platforms/telegram.md
+
+  - id: q58
+    kind: term
+    query: "Ссылки в YouTube Shorts"
+    expect:
+      any_of:
+        - knowledge/platforms/youtube.md
+        - knowledge/mechanics/link-placement.md
+
+  - id: q59
+    kind: term
+    query: "Пробные Reels"
+    expect:
+      any_of:
+        - knowledge/platforms/instagram.md
+
+  - id: q60
+    kind: term
+    query: "QR-код на плакате"
+    expect:
+      any_of:
+        - knowledge/mechanics/qr-and-offline-links.md

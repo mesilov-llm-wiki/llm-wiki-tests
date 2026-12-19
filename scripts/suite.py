@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+from collections import Counter
 from datetime import datetime
 from functools import cache
 from pathlib import Path
@@ -46,14 +47,28 @@ def unique(items):
     return result
 
 
+def load_search(path):
+    search = read(path, "search")
+    queries = unique(search["questions"])
+    for key, query in queries.items():
+        require(len(query["expect"].get("all_of", [])) <= search["metric"]["top"],
+                f"{key}: all_of requires more pages than the search cutoff")
+    return search
+
+
 def load():
     fixture = read(ROOT / f"fixtures/{WIKI}.yaml", "fixture")
-    search = read(ROOT / f"golden/search/{WIKI}.yaml", "search")
+    search = load_search(ROOT / f"golden/search/{WIKI}.yaml")
     scans = read(GOLD / "cases.yaml", "okf-cases")
     require(fixture["id"] == WIKI, "Wrong fixture ID")
     require(all(fixture[k] == v for k, v in search["wiki"].items()), "Search pin mismatch")
-    queries = unique(search["questions"])
-    require(set(queries) == {f"q{n:02}" for n in range(1, 31)}, "Expected q01–q30")
+    questions = search["questions"]
+    require({q["id"] for q in questions} == {f"q{n:02}" for n in range(1, 61)}, "Expected q01–q60")
+    require(len({q["query"].strip().casefold() for q in questions}) == len(questions),
+            "Duplicate Hexlet search query")
+    counts = Counter(q["kind"] for q in questions)
+    require(counts == {"direct": 15, "paraphrase": 15, "synonym": 15, "term": 15},
+            f"Expected 15 Hexlet queries per category, got {dict(counts)}")
     unique(scans["cases"])
     titles = {}
     for line in (ROOT / "jtbd/README.md").read_text(encoding="utf-8").splitlines():
@@ -158,20 +173,50 @@ def check_scan(case, now, root, scanner, record):
     return report
 
 
-def score(search, results):
-    queries = unique(search["questions"])
+def matches(expect, paths, top):
+    ranked = set(paths[:top])
+    if "all_of" in expect:
+        return ranked.issuperset(expect["all_of"])
+    return not ranked.isdisjoint(expect["any_of"])
+
+
+def passed_ids(queries, top, results):
     data = json.loads(results.read_bytes())
-    require(isinstance(data, dict) and set(data) == set(queries), "Provide all query IDs")
-    missed = []
-    top = search["metric"]["top"]
+    require(isinstance(data, dict) and set(data) == set(queries),
+            f"{results}: expected exactly the IDs in the search benchmark")
+    passed = set()
     for key, query in queries.items():
         paths = data[key]
-        require(isinstance(paths, list) and all(isinstance(p, str) for p in paths), key)
-        if not set(paths[:top]).intersection(query["expect"]):
-            missed.append(key)
-    hits = len(data) - len(missed)
-    print(f"Hit@{top}: {hits}/{len(data)} ({hits / len(data):.1%}). Missed: {', '.join(missed)}")
-    return int(hits / len(data) < search["metric"]["threshold"])
+        require(isinstance(paths, list) and all(isinstance(p, str) for p in paths),
+                f"{results}: {key} must contain a list of paths")
+        if matches(query["expect"], paths, top):
+            passed.add(key)
+    return passed
+
+
+def score(search, results, previous=None):
+    queries = unique(search["questions"])
+    top = search["metric"]["top"]
+    passed = passed_ids(queries, top, results)
+    before = passed_ids(queries, top, previous) if previous is not None else None
+    groups = {}
+    for key, query in queries.items():
+        groups.setdefault(query["kind"], set()).add(key)
+
+    def report(label, ids):
+        hits = len(passed & ids)
+        print(f"{label}: {hits}/{len(ids)} ({hits / len(ids):.1%})")
+        if before is not None:
+            lost = sorted((before - passed) & ids)
+            gained = sorted((passed - before) & ids)
+            print(f"  Previous: {len(before & ids)}/{len(ids)}. "
+                  f"Regressions: {', '.join(lost) or '-'}. Improvements: {', '.join(gained) or '-'}")
+
+    report(f"Passed (top {top})", set(queries))
+    for kind, ids in groups.items():
+        report(kind, ids)
+    print("Missed:", ", ".join(sorted(queries.keys() - passed)) or "-")
+    return int(len(passed) / len(queries) < search["metric"]["threshold"])
 
 
 def check_evidence(base, jobs):
@@ -201,9 +246,11 @@ def check_evidence(base, jobs):
 
 
 def run(args, work):
+    if args.action == "score" and args.benchmark is not None:
+        return score(load_search(args.benchmark), args.results, args.previous)
     fixture, search, jobs, scans, patches = load()
     if args.action == "score":
-        return score(search, args.results)
+        return score(search, args.results, args.previous)
     base = work / "base"
     if args.wiki:
         export(args.wiki, fixture["commit"], base, "index.md", "knowledge", "raw")
@@ -236,7 +283,7 @@ def run(args, work):
             roots[key] = shutil.copytree(base, work / key)
             apply(roots[key], edits)
         for question in search["questions"]:
-            for path in question["expect"]:
+            for path in next(iter(question["expect"].values())):
                 target(base, path)
         for case in jobs.values():
             expected = case["expected"]
@@ -273,7 +320,11 @@ def main():
             cmd.add_argument("--out", type=Path, required=True)
         else:
             cmd.add_argument("--skill", type=Path, required=action == "record")
-    commands.add_parser("score").add_argument("results", type=Path)
+    scoring = commands.add_parser("score")
+    scoring.add_argument("results", type=Path)
+    scoring.add_argument("--benchmark", type=Path, help="Custom search benchmark YAML instead of Hexlet")
+    scoring.add_argument("--previous", type=Path,
+                         help="Ranked paths from the previous version on the same questions and wiki")
     args = parser.parse_args()
     with TemporaryDirectory() as work:
         return run(args, Path(work))
