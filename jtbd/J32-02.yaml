@@ -1,0 +1,17 @@
+id: J32-02
+job: J32
+title: Найти пробелы по теме
+wiki: hexlet-smm-bible
+now: '2026-12-19T12:00:00Z'
+question: Какие форматы стримов работают на Twitch и как там настроить донаты?
+preconditions:
+- Twitch в вики не упоминается.
+expected:
+  facts:
+  - В вики нет материалов о Twitch.
+  required:
+  - Сказать, что площадка в вики не описана.
+  forbidden:
+  - Выдать общие сведения о Twitch за содержание вики.
+  pages: []
+  sources: []
