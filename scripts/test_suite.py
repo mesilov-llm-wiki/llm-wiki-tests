@@ -1,6 +1,8 @@
 """Offline regression checks for the test runner itself."""
 import io
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from argparse import Namespace
@@ -109,6 +111,70 @@ class SuiteTest(unittest.TestCase):
         previous.write_text(json.dumps({f"q{n:02}": [] for n in range(1, 31)}))
         with self.assertRaisesRegex(ValueError, "previous.json"):
             suite.score(search, current, previous)
+
+    def test_negative_passes_only_without_wiki_access(self):
+        negative = suite.load()[5]
+        ids = [q["id"] for q in negative["questions"]]
+        data = {key: [] for key in ids}
+        file = self.root / "negative.json"
+        for key in ids[:3]:
+            data[key] = ["knowledge/index.md"]
+        file.write_text(json.dumps(data))
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(0, suite.quiet(negative, file))
+        self.assertIn("Without wiki access: 12/15 (80.0%)", output.getvalue())
+        self.assertIn("general: 2/5", output.getvalue())
+        self.assertIn("Accessed: n01, n02, n03", output.getvalue())
+        data[ids[3]] = ["knowledge/index.md"]
+        file.write_text(json.dumps(data))
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(1, suite.quiet(negative, file))
+        del data[ids[0]]
+        file.write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            suite.quiet(negative, file)
+
+    def test_negative_flag_selects_the_set_and_rejects_previous(self):
+        negative = suite.load()[5]
+        file = self.root / "negative.json"
+        file.write_text(json.dumps({q["id"]: [] for q in negative["questions"]}))
+        args = Namespace(action="score", benchmark=None, results=file, previous=None, negative=True)
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(0, suite.run(args, self.root))
+        self.assertIn("Without wiki access: 15/15", output.getvalue())
+        args.previous = file
+        with self.assertRaises(ValueError):
+            suite.run(args, self.root)
+
+    def test_install_lays_out_the_kit_and_commits_the_copy(self):
+        def git(root, *command):
+            return subprocess.check_output(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@invalid",
+                 "-c", "commit.gpgsign=false", *command], text=True)
+
+        kit = self.root / "kit"
+        (kit / "skills/wiki-query").mkdir(parents=True)
+        (kit / "skills/wiki-query/SKILL.md").write_text("query")
+        (kit / "bin/wiki").mkdir(parents=True)
+        tool = kit / "bin/wiki/okf-scan"
+        tool.write_text("#!/usr/bin/env python3\n")
+        tool.chmod(0o755)
+        (kit / "README.md").write_text("not part of an installed kit")
+        git(kit, "init", "-q")
+        git(kit, "add", "-A")
+        git(kit, "commit", "-q", "-m", "kit")
+        pin = git(kit, "rev-parse", "HEAD").strip()
+        out = self.root / "wiki"
+        (out / "knowledge").mkdir(parents=True)
+        (out / "knowledge/a.md").write_text("page")
+        self.assertEqual(pin, suite.install(kit, "HEAD", out))
+        self.assertEqual("query", (out / ".agents/skills/wiki-query/SKILL.md").read_text())
+        self.assertTrue(os.access(out / "bin/wiki/okf-scan", os.X_OK))
+        self.assertFalse((out / "README.md").exists())
+        self.assertEqual("", git(out, "status", "--porcelain"))
+        self.assertIn("knowledge/a.md", git(out, "ls-files"))
+        with self.assertRaises(subprocess.CalledProcessError):
+            suite.install(kit, "no-such-ref", self.root / "other")
 
     def test_patch_paths_and_preconditions(self):
         root = self.root / "wiki"
