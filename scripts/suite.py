@@ -56,9 +56,24 @@ def load_search(path):
     return search
 
 
+def load_negative(path):
+    negative = read(path, "negative")
+    unique(negative["questions"])
+    return negative
+
+
 def load():
     fixture = read(ROOT / f"fixtures/{WIKI}.yaml", "fixture")
     search = load_search(ROOT / f"golden/search/{WIKI}.yaml")
+    negative = load_negative(ROOT / f"golden/negative/{WIKI}.yaml")
+    require(negative["wiki"] == search["wiki"], "Negative pin mismatch")
+    rows = negative["questions"]
+    require({q["id"] for q in rows} == {f"n{n:02}" for n in range(1, 16)}, "Expected n01–n15")
+    require(len({q["query"].strip().casefold() for q in rows}) == len(rows),
+            "Duplicate Hexlet negative question")
+    kinds = Counter(q["kind"] for q in rows)
+    require(kinds == {"general": 5, "task": 5, "chat": 5},
+            f"Expected 5 Hexlet negative questions per category, got {dict(kinds)}")
     scans = read(GOLD / "cases.yaml", "okf-cases")
     require(fixture["id"] == WIKI, "Wrong fixture ID")
     require(all(fixture[k] == v for k, v in search["wiki"].items()), "Search pin mismatch")
@@ -88,7 +103,7 @@ def load():
     patches = {p.stem: read(p, "patch") for p in (ROOT / "patches").glob("*.yaml")}
     used = {c["patch"] for c in [*jobs.values(), *scans["cases"]] if "patch" in c}
     require(used == set(patches), f"Missing or unused patches: {used ^ set(patches)}")
-    return fixture, search, jobs, scans["cases"], patches
+    return fixture, search, jobs, scans["cases"], patches, negative
 
 
 def export(repo, pin, dest, *paths):
@@ -104,6 +119,23 @@ def export(repo, pin, dest, *paths):
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as file:
                 shutil.copyfileobj(archive.extractfile(entry), file)
+            path.chmod(entry.mode & 0o755)
+
+
+def install(skill, ref, out):
+    # Lay the kit out as its installer does and put the copy under git, like a user's wiki.
+    pin = subprocess.check_output(
+        ["git", "-C", str(skill), "rev-parse", "--verify", f"{ref}^{{commit}}"], text=True).strip()
+    with TemporaryDirectory() as work:
+        kit = Path(work) / "kit"
+        export(skill, pin, kit, "skills", "bin/wiki")
+        shutil.copytree(kit / "skills", out / ".agents/skills")
+        shutil.copytree(kit / "bin", out / "bin")
+    git = ["git", "-C", str(out), "-c", "user.name=llm-wiki-tests",
+           "-c", "user.email=llm-wiki-tests@invalid", "-c", "commit.gpgsign=false"]
+    for command in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "Prepared copy"]):
+        subprocess.check_call([*git, *command], stdin=subprocess.DEVNULL)
+    return pin
 
 
 def target(root, value):
@@ -219,6 +251,26 @@ def score(search, results, previous=None):
     return int(len(passed) / len(queries) < search["metric"]["threshold"])
 
 
+def quiet(negative, results):
+    # A question passes when the agent made no wiki access at all.
+    questions = unique(negative["questions"])
+    data = json.loads(results.read_bytes())
+    require(isinstance(data, dict) and set(data) == set(questions),
+            f"{results}: expected exactly the IDs in the negative set")
+    for key, paths in data.items():
+        require(isinstance(paths, list) and all(isinstance(p, str) for p in paths),
+                f"{results}: {key} must contain a list of paths")
+    passed = {key for key, paths in data.items() if not paths}
+    groups = {}
+    for key, question in questions.items():
+        groups.setdefault(question["kind"], set()).add(key)
+    for label, ids in [("Without wiki access", set(questions)), *groups.items()]:
+        hits = len(passed & ids)
+        print(f"{label}: {hits}/{len(ids)} ({hits / len(ids):.1%})")
+    print("Accessed:", ", ".join(sorted(questions.keys() - passed)) or "-")
+    return int(len(passed) / len(questions) < negative["metric"]["threshold"])
+
+
 def check_evidence(base, jobs):
     # Check objective anchors without attempting to judge a model's prose.
     quote = jobs["J12-01"]["expected"]
@@ -246,9 +298,16 @@ def check_evidence(base, jobs):
 
 
 def run(args, work):
+    quietly = args.action == "score" and getattr(args, "negative", False)
+    if quietly:
+        require(args.previous is None, "--previous compares search runs only")
     if args.action == "score" and args.benchmark is not None:
+        if quietly:
+            return quiet(load_negative(args.benchmark), args.results)
         return score(load_search(args.benchmark), args.results, args.previous)
-    fixture, search, jobs, scans, patches = load()
+    fixture, search, jobs, scans, patches, negative = load()
+    if quietly:
+        return quiet(negative, args.results)
     if args.action == "score":
         return score(search, args.results, args.previous)
     base = work / "base"
@@ -270,6 +329,8 @@ def run(args, work):
         apply(base, patches.get(case.get("patch"), []))
         shutil.copytree(base, args.out)
         print(fixture["now"], case.get("question", ""), sep="\n")
+        if args.skill:
+            print(install(args.skill, args.skill_ref or fixture["reference"]["commit"], args.out))
         return 0
     scanner = None
     if args.skill:
@@ -304,7 +365,8 @@ def run(args, work):
                 checked.add(job["id"])
     require(checked == {key for key, job in jobs.items() if "trust" in job["expected"]},
             "Missing scan for trust expectation")
-    print(f"OK: {len(jobs)} JTBD, {len(search['questions'])} search, {len(scans)} OKF, "
+    print(f"OK: {len(jobs)} JTBD, {len(search['questions'])} search, "
+          f"{len(negative['questions'])} negative, {len(scans)} OKF, "
           f"{len(patches)} patches. Corpus: {bool(args.wiki)}. Scanner: {bool(scanner)}.")
     return 0
 
@@ -318,11 +380,16 @@ def main():
         if action == "prepare":
             cmd.add_argument("case")
             cmd.add_argument("--out", type=Path, required=True)
+            cmd.add_argument("--skill", type=Path,
+                             help="Add the kit from this clone and put the copy under git")
+            cmd.add_argument("--skill-ref", help="Kit commit or tag instead of the pinned reference")
         else:
             cmd.add_argument("--skill", type=Path, required=action == "record")
     scoring = commands.add_parser("score")
     scoring.add_argument("results", type=Path)
     scoring.add_argument("--benchmark", type=Path, help="Custom search benchmark YAML instead of Hexlet")
+    scoring.add_argument("--negative", action="store_true",
+                         help="Score off-topic questions: wiki paths the agent accessed, expected none")
     scoring.add_argument("--previous", type=Path,
                          help="Ranked paths from the previous version on the same questions and wiki")
     args = parser.parse_args()
